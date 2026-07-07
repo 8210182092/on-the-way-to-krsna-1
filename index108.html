@@ -131,6 +131,86 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 @media(max-width:1280px){.main-arena{padding:12px;gap:10px}.top-bar{grid-template-columns:minmax(0,1fr) auto;gap:10px}.lifelines{grid-column:1/-1;justify-content:center}.game-picture,.answer-revealed .game-picture{height:clamp(120px,18vh,200px)}.option-btn,.answer-revealed .option-btn{font-size:clamp(.96rem,1.32vw,1.3rem);padding:12px 16px;min-height:64px}}
 @media(max-width:1000px){html,body,#game-container{overflow:auto}#game-container{height:auto;min-height:100dvh;flex-direction:column}.main-arena{height:auto;min-height:100dvh;width:100%;padding:12px;gap:10px;overflow:visible}.top-bar{grid-template-columns:1fr;gap:10px;text-align:center;padding:12px}.logo-container{justify-content:center;flex-direction:column;gap:8px}.game-logo{width:62px;height:62px}.logo-title-text{font-size:clamp(1.05rem,5vw,1.55rem);max-width:96vw;text-align:center}.timer-container{margin:auto;width:118px;height:118px}.kbc-clock{width:82px;height:82px;font-size:1.9rem}.lifelines{width:100%;justify-content:center;gap:8px}.lifeline-btn,.control-btn{height:44px;min-width:76px;font-size:.78rem;border-width:2px;padding:0 10px}.lifeline-mini-logo{width:50px;height:50px}.center-picture-area{margin:6px 0;gap:8px}.score-chip span{font-size:.86rem;padding:7px 10px}.question-history-wrap{padding:9px}.question-history{gap:6px}.question-jump-btn,.question-page-btn{height:34px;min-width:34px;font-size:.88rem}.question-jump-btn{width:34px}.level-pill{padding:6px 10px;font-size:.86rem}.game-picture,.answer-revealed .game-picture{width:100%;max-width:500px;height:auto;aspect-ratio:16/9;max-height:none;border-radius:14px;border-width:3px}.reference-display-box,.answer-revealed .reference-display-box{width:100%;font-size:.94rem;padding:9px 12px;max-height:none}.question-box,.answer-revealed .question-box{font-size:clamp(1.02rem,4.6vw,1.35rem);padding:13px 12px;margin-bottom:10px;background:#0c1a4d;border-left:3px solid #00d2ff;border-right:3px solid #00d2ff}.options-grid{grid-template-columns:1fr;gap:9px}.option-btn,.answer-revealed .option-btn{width:100%;min-height:54px;padding:11px 13px;border-radius:22px;font-size:clamp(.98rem,4.1vw,1.18rem)}.bottom-branding-banner{font-size:clamp(.76rem,3.4vw,.96rem);line-height:1.35}}
 @media(max-width:480px){.screen{justify-content:flex-start;padding:18px 12px;gap:14px}.logo-slider-wrapper{width:min(300px,78vw);height:min(300px,78vw)}.animated-start-logo,.intro-image-slider{border-width:4px}.screen h1{font-size:clamp(1.65rem,8vw,2.35rem)}.screen p{font-size:1rem!important;line-height:1.45!important}.action-btn{width:100%;max-width:310px;padding:13px 18px;font-size:1.15rem}.main-arena{padding:9px}.game-logo{width:58px;height:58px}.timer-container{width:108px;height:108px}.kbc-clock{width:76px;height:76px;font-size:1.7rem}.score-chip span{width:100%;border-radius:12px}.question-box{font-size:1.02rem}.option-btn{border-radius:18px;padding:10px 12px}.bottom-branding-banner span{font-size:.82rem!important}}
+
+
+/* Reference now lives under the revealed correct option */
+.options-grid .reference-display-box{
+  grid-column:1/-1;
+  justify-self:stretch;
+  width:100%;
+  max-width:none;
+  margin:2px 0 4px;
+  padding:12px 18px;
+  border-radius:18px;
+  box-shadow:0 0 24px rgba(0,210,255,.22), inset 0 0 18px rgba(255,255,255,.06);
+}
+
+/* Tablet/mobile landscape: do not force everything into one screen */
+@media (hover:none) and (pointer:coarse), (max-height:760px){
+  html,body,#game-container{height:auto;min-height:100dvh;overflow:auto}
+  #game-container{overflow:visible}
+  .main-arena{
+    height:auto;
+    min-height:100dvh;
+    justify-content:flex-start;
+    overflow:visible;
+    gap:10px;
+  }
+  .top-bar{flex-shrink:0}
+  .center-picture-area{flex-shrink:0}
+  .quiz-area{flex-shrink:0}
+  .game-picture,.answer-revealed .game-picture{
+    height:auto;
+    aspect-ratio:16/9;
+    max-height:22dvh;
+  }
+}
+
+/* Phones and tablets: compact controls and stop text collision */
+@media(max-width:1000px){
+  .top-bar{border-radius:16px}
+  .lifelines{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(76px,1fr));
+    align-items:center;
+  }
+  .lifeline-btn,.control-btn{
+    width:100%;
+    min-width:0;
+    white-space:normal;
+    line-height:1.1;
+  }
+  .lifeline-mini-logo{justify-self:center}
+  .question-history-wrap{border-radius:12px}
+  .reference-display-box{
+    font-size:clamp(.88rem,3.5vw,1rem);
+    line-height:1.42;
+  }
+}
+
+/* Small landscape phones */
+@media(max-height:520px) and (orientation:landscape){
+  .main-arena{padding:8px;gap:8px}
+  .top-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px}
+  .logo-container{flex-direction:row}
+  .game-logo{width:46px;height:46px}
+  .timer-container{width:86px;height:86px}
+  .kbc-clock{width:62px;height:62px;font-size:1.35rem}
+  .lifelines{grid-column:1/-1}
+  .center-picture-area{gap:6px}
+  .game-picture,.answer-revealed .game-picture{max-height:24dvh}
+  .question-box,.answer-revealed .question-box{
+    font-size:clamp(.9rem,2.4vw,1.12rem);
+    padding:9px 10px;
+    margin-bottom:8px;
+  }
+  .option-btn,.answer-revealed .option-btn{
+    min-height:48px;
+    padding:9px 12px;
+    font-size:clamp(.86rem,2.3vw,1rem);
+  }
+  .bottom-branding-banner{font-size:.72rem}
+}
 </style>
 </head>
 <body>
@@ -1112,7 +1192,10 @@ function showLoseScreen(){
 }
 function loadQuestion(){
   document.body.classList.remove("answer-revealed");isPaused=false;stopCelebrationParticles();stopAudio("sound-clapping",true);stopAudio("sound-suspense");clearInterval(timerInterval);clearTimeout(clockDelayTimeout);clearTimeout(nextMoveTimeout);
-  const refBox=document.getElementById("reference-info-box");refBox.style.display="none";refBox.classList.remove("correct","wrong");
+  const refBox=document.getElementById("reference-info-box");
+document.querySelector(".center-picture-area").insertBefore(refBox,document.getElementById("gita-extra-branding"));
+refBox.style.display="none";
+refBox.classList.remove("correct","wrong");
   document.getElementById("gita-extra-branding").style.display="none";document.getElementById("next-question-box").style.display="none";
   timeLeft=60;const clock=document.getElementById("timer-clock");clock.innerText=timeLeft;clock.classList.remove("warning");
   const activeQuestion=questions[currentQuestionIndex];
@@ -1126,16 +1209,35 @@ function loadQuestion(){
 }
 function revealCorrectAnswer(activeQuestion,stateCorrect=false,selectedIndex=null){
   const correctIndex=activeQuestion.a;
+  const optionsGrid=document.getElementById("options-grid-container");
+  const refBox=document.getElementById("reference-info-box");
+
   document.querySelectorAll(".option-btn").forEach((btn,i)=>{
-    btn.disabled=true;btn.classList.remove("slide-in-option","animating-lock");
+    btn.disabled=true;
+    btn.classList.remove("slide-in-option","animating-lock");
+
     if(i===correctIndex)btn.classList.add("correct-glow");
     if(selectedIndex!==null&&i===selectedIndex&&!stateCorrect)btn.classList.add("wrong-glow");
+
     const mark=document.getElementById(`mark-${i}`);
-    if(i===correctIndex){mark.innerText="✓";mark.className="status-mark show-mark tick-color"}
-    else if(selectedIndex!==null&&i===selectedIndex){mark.innerText="✗";mark.className="status-mark show-mark cross-color"}
+    if(i===correctIndex){
+      mark.innerText="✓";
+      mark.className="status-mark show-mark tick-color";
+    }else if(selectedIndex!==null&&i===selectedIndex){
+      mark.innerText="✗";
+      mark.className="status-mark show-mark cross-color";
+    }
   });
-  const refBox=document.getElementById("reference-info-box");
-  refBox.innerText=getLangText(activeQuestion.ref);refBox.className=stateCorrect?"reference-display-box correct":"reference-display-box wrong";refBox.style.display="block";
+
+  refBox.innerText=getLangText(activeQuestion.ref);
+  refBox.className=stateCorrect?"reference-display-box correct":"reference-display-box wrong";
+  refBox.style.display="block";
+
+  const correctBtn=document.getElementById(`opt-${correctIndex}`);
+  if(optionsGrid&&correctBtn){
+    correctBtn.insertAdjacentElement("afterend",refBox);
+  }
+
   document.getElementById("gita-extra-branding").style.display="block";
 }
 function showAnsweredNavigation(){
